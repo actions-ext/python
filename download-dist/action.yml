@@ -10,6 +10,7 @@ inputs:
       - '3.10'
       - '3.11'
       - '3.12'
+      - '3.15'
   kind:
     type: choice
     description: "Kind of asset to install"
@@ -55,6 +56,11 @@ runs:
       run: pip install -U dist/*cp312*manylinux*.whl --target ${{ inputs.install_path }}
       if: ${{ inputs.kind == 'wheel' && runner.os == 'Linux' && inputs.version == '3.12' }}
 
+    - name: Install artifact (${{ inputs.kind }} 3.15)
+      shell: bash
+      run: pip install -U dist/*cp315*manylinux*.whl --target ${{ inputs.install_path }}
+      if: ${{ inputs.kind == 'wheel' && runner.os == 'Linux' && inputs.version == '3.15' }}
+
     - name: Install artifact (${{ inputs.kind }} 3.9)
       shell: bash
       run: pip install -U dist/*cp39*macosx*x86_64.whl --target ${{ inputs.install_path }}
@@ -75,6 +81,11 @@ runs:
       run: pip install -U dist/*cp312*macosx*x86_64*.whl --target ${{ inputs.install_path }}
       if: ${{ inputs.kind == 'wheel' && runner.os == 'macOS' && inputs.version == '3.12' }}
 
+    - name: Install artifact (${{ inputs.kind }} 3.15)
+      shell: bash
+      run: pip install -U dist/*cp315*macosx*x86_64*.whl --target ${{ inputs.install_path }}
+      if: ${{ inputs.kind == 'wheel' && runner.os == 'macOS' && inputs.version == '3.15' }}
+
     - name: Install artifact (${{ inputs.kind }} 3.9)
       shell: bash
       run: pip install -U dist/*cp39*win*.whl --target ${{ inputs.install_path }}
@@ -94,3 +105,8 @@ runs:
       shell: bash
       run: pip install -U dist/*cp312*win*.whl --target ${{ inputs.install_path }}
       if: ${{ inputs.kind == 'wheel' && runner.os == 'Windows' && inputs.version == '3.12' }}
+
+    - name: Install artifact (${{ inputs.kind }} 3.15)
+      shell: bash
+      run: pip install -U dist/*cp315*win*.whl --target ${{ inputs.install_path }}
+      if: ${{ inputs.kind == 'wheel' && runner.os == 'Windows' && inputs.version == '3.15' }}
